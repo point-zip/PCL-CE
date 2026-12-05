@@ -33,6 +33,11 @@ on:
         required: false
         type: boolean
         default: false
+      # fork：Windows 产物打成单文件 exe（框架依赖）
+      singlefile:
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -82,6 +87,8 @@ jobs:
         run: |
           if [ "${{ runner.os }}" = "macOS" ]; then
             scripts/package-macos.sh "$RID" "$CONFIGURATION" "$VERSION" dist
+          elif [ "${{ inputs.singlefile }}" = "true" ]; then
+            scripts/publish-singlefile.sh "$RID" "$CONFIGURATION" dist
           else
             scripts/publish.sh "$RID" "$CONFIGURATION" dist
           fi

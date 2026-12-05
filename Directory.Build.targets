@@ -14,4 +14,24 @@
     <Compile Include="$(MSBuildThisFileDirectory)local-override\RestrictedFeaturePolicy.cs" />
   </ItemGroup>
 
+  <!--
+    fork-only：Windows 单文件发布开关。
+
+    由 scripts/publish-singlefile.sh 设置环境变量 PCL_SINGLEFILE=1 触发（MSBuild 会把环境变量
+    当成属性），只在发布 PCL.Launcher 且 RID 为 win-* 时生效：
+      - 打开 PublishSingleFile，把托管程序集与原生库一起打进 exe；
+      - 裁掉三个随发布目录复制的 Content 文件（图标与两个 LICENSE 只在非单文件产物里需要），
+        保证产物目录里真的只有一个 exe。
+    逻辑全部写在本 fork 独有的文件里，上游没有该文件，merge 上游时不会产生冲突。
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher' And '$(PCL_SINGLEFILE)' == '1' And $(RuntimeIdentifier.StartsWith('win-'))">
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher' And '$(PCL_SINGLEFILE)' == '1' And $(RuntimeIdentifier.StartsWith('win-'))">
+    <Content Remove="Assets\Images\icon.png" />
+    <Content Remove="..\LICENSE" />
+    <Content Remove="..\PCL.Launcher.Core\LICENCE" />
+  </ItemGroup>
+
 </Project>

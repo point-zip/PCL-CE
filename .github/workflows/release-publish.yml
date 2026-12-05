@@ -30,26 +30,33 @@ jobs:
             runner: windows-latest
             rid: win-x64
             platform: x64
+            # fork：Windows 发布单文件 exe（框架依赖）
+            singlefile: true
           - target: windows_ARM64
             runner: windows-latest
             rid: win-arm64
             platform: ARM64
+            singlefile: true
           - target: linux_x64
             runner: ubuntu-latest
             rid: linux-x64
             platform: x64
+            singlefile: false
           - target: linux_ARM64
             runner: ubuntu-24.04-arm
             rid: linux-arm64
             platform: ARM64
+            singlefile: false
           - target: macos_ARM64
             runner: macos-latest
             rid: osx-arm64
             platform: ARM64
+            singlefile: false
           - target: macos_x64
             runner: macos-latest
             rid: osx-x64
             platform: x64
+            singlefile: false
 
     uses: ./.github/workflows/reusable-build.yml
     with:
@@ -59,6 +66,7 @@ jobs:
       platform: ${{ matrix.platform }}
       runner: ${{ matrix.runner }}
       version: ${{ inputs.version }}
+      singlefile: ${{ matrix.singlefile }}
       include_secrets: true
       include_apple_signing: true
     secrets: inherit
