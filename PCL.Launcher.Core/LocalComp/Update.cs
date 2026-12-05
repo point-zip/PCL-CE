@@ -1,4 +1,5 @@
-﻿using PCL.Core.Utils;
+﻿using PCL.Core.IO;
+using PCL.Core.Utils;
 using static PCL.Comp;
 using static PCL.Loading;
 
@@ -99,7 +100,7 @@ public static partial class LocalComp
             cache[entry.ModrinthHash + mcInstance + string.Join("", modLoaders)] = entry.ToJson();
         }
 
-        LauncherCommon.WriteFile(
+        Files.WriteAllText(
             Path.Combine(LauncherPaths.Temp, "Cache", "LocalComp.json"),
             cache.ToJsonString(
                 LauncherCommon.ModeDebug
@@ -185,7 +186,7 @@ public static partial class LocalComp
         {
             if (projectJson is not JsonObject projectObject)
                 continue;
-            var project = new CompProject(projectObject);
+            var project = CacheProject(new CompProject(projectObject));
             if (project.Id is null)
                 continue;
             foreach (var entry in modrinthMapping[project.Id])
@@ -460,7 +461,7 @@ public static partial class LocalComp
             if (isAvailable is not null && !isAvailable.ToObject<bool>())
                 continue;
 
-            var project = new CompProject(projectObject);
+            var project = CacheProject(new CompProject(projectObject));
             if (project.Id is null
                 || !curseForgeMapping.TryGetValue(project.Id, out var value))
                 continue;
