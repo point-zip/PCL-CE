@@ -3,15 +3,39 @@
   <!--
     本 fork 的构建覆盖：关闭 Minecraft 下载 / 安装 / 修复 / 整合包安装的地区限制。
 
-    做法：把上游 Modules\Minecraft\RestrictedFeaturePolicy.cs 从编译项里移除，
-    改编译 local-override 下的覆盖实现（恒判定为“不受限”）。
+    上游重构后把限制判定搬到了 PCL.Core\App\Region\RegionPolicy.cs，因此把那份文件从编译项里
+    移除，改编译 local-override\RegionPolicy.cs（恒判定为“不受限”）。
 
-    这两个文件都是上游没有的新文件，也不修改任何上游已有文件，
+    这些文件都是本 fork 独有的，不修改任何上游已有文件，
     因此上游更新 dev 时不会与本次改动产生文本冲突。
   -->
-  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Plain Craft Launcher 2'">
-    <Compile Remove="Modules\Minecraft\RestrictedFeaturePolicy.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)local-override\RestrictedFeaturePolicy.cs" />
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Core'">
+    <Compile Remove="App\Region\RegionPolicy.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)local-override\RegionPolicy.cs" />
+  </ItemGroup>
+  <!-- 该测试断言的是上游的判定行为，覆盖之后不再适用 -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Core.Test'">
+    <Compile Remove="RegionPolicyTest.cs" />
+  </ItemGroup>
+
+  <!--
+    fork-only：Windows 单文件发布开关。
+
+    由 scripts/publish-singlefile.sh 设置环境变量 PCL_SINGLEFILE=1 触发（MSBuild 会把环境变量
+    当成属性），只在发布 PCL.Launcher 且 RID 为 win-* 时生效：
+      - 打开 PublishSingleFile，把托管程序集与原生库一起打进 exe；
+      - 裁掉三个随发布目录复制的 Content 文件（图标与两个 LICENSE 只在非单文件产物里需要），
+        保证产物目录里真的只有一个 exe。
+    逻辑全部写在本 fork 独有的文件里，上游没有该文件，merge 上游时不会产生冲突。
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher' And '$(PCL_SINGLEFILE)' == '1' And $(RuntimeIdentifier.StartsWith('win-'))">
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'PCL.Launcher' And '$(PCL_SINGLEFILE)' == '1' And $(RuntimeIdentifier.StartsWith('win-'))">
+    <Content Remove="Assets\Images\icon.png" />
+    <Content Remove="..\LICENSE" />
+    <Content Remove="..\PCL.Launcher.Core\LICENCE" />
   </ItemGroup>
 
 </Project>
