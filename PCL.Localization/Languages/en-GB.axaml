@@ -58,6 +58,7 @@
     <sys:String x:Key="Common.Status.Cancelled">Cancelled!</sys:String>
     <sys:String x:Key="Common.Status.Failure">Failure:</sys:String>
     <sys:String x:Key="Common.Status.Success">Success!</sys:String>
+    <sys:String x:Key="Common.Status.TaskSuccess">{0} completed successfully!</sys:String>
 
     <!-- Main.Menu -->
 
@@ -87,6 +88,7 @@
     <sys:String x:Key="Common.Action.GotIt">Got it</sys:String>
     <sys:String x:Key="Common.Action.Initialize">Initialise</sys:String>
     <sys:String x:Key="Common.Action.Install">Install</sys:String>
+    <sys:String x:Key="Common.Action.Modify">Modify</sys:String>
     <sys:String x:Key="Common.Action.Open">Open</sys:String>
     <sys:String x:Key="Common.Action.OpenFolder">Open folder</sys:String>
     <sys:String x:Key="Common.Action.Overwrite">Override</sys:String>
@@ -645,6 +647,8 @@
     <!-- Download.Install.Compat -->
 
     <sys:String x:Key="Download.Install.Compat.CompatForgeSpecificOnly">Compatible only with certain Forge versions</sys:String>
+    <sys:String x:Key="Download.Install.Compat.CompatNeoForgeSpecificOnly">Compatible only with certain NeoForge versions</sys:String>
+    <sys:String x:Key="Download.Install.Compat.IncompatibleWithForgeAndNeoForge">Incompatible with both Forge and NeoForge</sys:String>
     <sys:String x:Key="Download.Install.Compat.IncompatibleWithLiteLoader">Incompatible with LiteLoader</sys:String>
     <sys:String x:Key="Download.Install.Compat.IncompatibleWithLoader">Incompatible with {0}</sys:String>
     <sys:String x:Key="Download.Install.Compat.IncompatibleWithOptiFine">Incompatible with OptiFine</sys:String>
@@ -747,8 +751,9 @@
     <sys:String x:Key="Download.Version.NeoForge.Intro.Title">Introduction of NeoForge</sys:String>
     <sys:String x:Key="Download.Version.NeoForge.LoadingList">Getting NeoForge list...</sys:String>
     <sys:String x:Key="Download.Version.OpenWebsite">Official website</sys:String>
-    <sys:String x:Key="Download.Version.Optifine.CompatibleForge">Compatible with Forge {0}</sys:String>
-    <sys:String x:Key="Download.Version.Optifine.IncompatibleForge">Incompatible with Forge</sys:String>
+    <sys:String x:Key="Download.Version.Optifine.CompatibleForge">Compatible only with Forge {0}</sys:String>
+    <sys:String x:Key="Download.Version.Optifine.CompatibleNeoForge">Compatible only with NeoForge {0}</sys:String>
+    <sys:String x:Key="Download.Version.Optifine.IncompatibleForge">Incompatible with both Forge and NeoForge</sys:String>
     <sys:String x:Key="Download.Version.Optifine.Intro.Description">OptiFine allows you to install shaders, use HD resource packs, and improve game performance significantly.</sys:String>
     <sys:String x:Key="Download.Version.Optifine.Intro.Title">Introduction of OptiFine</sys:String>
     <sys:String x:Key="Download.Version.Optifine.LoadingList">Getting OptiFine list...</sys:String>
@@ -1511,7 +1516,6 @@
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">Start OAuth login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»  Use password login</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UseOAuth">»  Use OAuth login</sys:String>
-    <sys:String x:Key="Launch.Account.Auth.OAuth.Page.CloseBlocked">Your browser doesn't allow this page to close itself. Please close the tab manually.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.ErrorTitle">An error occurred</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.Failed">Authorisation failed. Please return to the launcher and try again.</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuth.Page.StatusFetchFailed">Could not retrieve the authorisation result (HTTP {0}).</sys:String>
@@ -2783,6 +2787,7 @@
     <sys:String x:Key="Setup.Launch.Advanced.GameTail.ToolTip">The content in this text box will be directly appended to the end of the launch arguments.&#xA;For example, entering --demo will start the game in demo mode.&#xA;String replacement tokens from the Minecraft instance JSON, such as ${library_directory}, are supported.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.GpuPreference">Require Java to use the high-performance GPU</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.GpuPreference.ToolTip">Automatically set Java to use the high-performance GPU in Windows Settings → System → Display → Graphics.&#xA;If the computer has both integrated and dedicated graphics, this ensures that Minecraft uses the dedicated GPU for rendering, greatly improving performance.</sys:String>
+    <sys:String x:Key="Setup.Launch.Advanced.GpuPreference.ToolTip.Posix">Requests Java to use the high-performance GPU through the Mesa PRIME environment variables.&#xA;If the computer has both integrated and dedicated graphics, this helps ensure that Minecraft renders on the dedicated GPU. This option has no effect if the system does not support PRIME.</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.JvmHead">JVM arguments head</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.JvmHead.Restore">Restore</sys:String>
     <sys:String x:Key="Setup.Launch.Advanced.JvmHead.ToolTip">Extra JVM arguments used when launching Minecraft. Do not change unless you are absolutely sure.&#xA;Supports string replacement tokens from Minecraft instance JSON, e.g. ${library_directory}.</sys:String>
@@ -3047,7 +3052,7 @@
 
     <!-- Setup.Misc.Network.Proxy -->
 
-    <sys:String x:Key="Setup.Misc.Network.Proxy.Apply">Apply proxy information</sys:String>
+    <sys:String x:Key="Setup.Misc.Network.Proxy.Apply">Apply</sys:String>
     <sys:String x:Key="Setup.Misc.Network.Proxy.Custom">Custom proxy</sys:String>
     <sys:String x:Key="Setup.Misc.Network.Proxy.InvalidWarning">Incorrect proxy server addresses will cause network connection failures. Network issues caused by proxy usage will not be handled.&#xA;Do not enter untrusted proxy server addresses, as this may lead to account information leakage or even account theft.</sys:String>
     <sys:String x:Key="Setup.Misc.Network.Proxy.None">No proxy</sys:String>
@@ -3130,10 +3135,11 @@
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg">FFmpeg path</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.Hint">Auto-detect</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.ToolTip">Leave empty to detect PATH, PCL/ffmpeg and common installation locations automatically</sys:String>
-    <sys:String x:Key="Setup.Ui.Background.Ffmpeg.Browse">Browse...</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.Ffmpeg.Browse">Browse</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.Detect">Detect</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.Available">FFmpeg detected: {0}</sys:String>
-    <sys:String x:Key="Setup.Ui.Background.Ffmpeg.NotFound">FFmpeg was not found, so video backgrounds cannot be played. Install FFmpeg, add it to PATH, or specify its path.</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.Ffmpeg.NotFound">FFmpeg was not found, so video backgrounds cannot be played</sys:String>
+    <sys:String x:Key="Setup.Ui.Background.Ffmpeg.NotFound.Tooltip">Install FFmpeg, add it to PATH, or specify its path</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.Invalid">The specified FFmpeg cannot be run: {0}</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.ServiceUnavailable">The external command service is unavailable, so FFmpeg cannot be detected.</sys:String>
     <sys:String x:Key="Setup.Ui.Background.Ffmpeg.FileFilter">FFmpeg executable|ffmpeg*|All files|*</sys:String>
